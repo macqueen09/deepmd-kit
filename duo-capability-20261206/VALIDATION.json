@@ -1,0 +1,201 @@
+{
+  "tests": [
+    {
+      "exit_code": 0,
+      "monitor": "PASS",
+      "revision": "bede3a66ea4ecf7d33a9cc648364e42ad9071961",
+      "native_sha256": "fa4a4d80b885f4beec84fed8089cdaf1524a0ba3c870c7d5cb13facfd90a1293",
+      "source_sha256": {
+        "deepmd/pt_expt/infer/deep_eval.py": "192f546603c45f30d516a530d6a58ac18924105d6c0d6f4e8c23a6daa1aeaae8",
+        "deepmd/pt_expt/utils/canonical_graph.py": "7395fc9f0cf3e4034412565a1a90e7e6a3775abc34848a94df0642185c12798b",
+        "deepmd/pt_expt/utils/vesin_graph_builder.py": "56b61b8382eb7dd3019d0a24bea6974725df36c9a2347c8b463a1b1b0f543048"
+      },
+      "worker_sha256": "0991182a4c39567f7ab5a55aac69a840037db63a3521946d38334acdb312f75b",
+      "tag": "gpu-final-exact-head-v2",
+      "junit": [
+        {
+          "tests.xml": [
+            {
+              "name": "pytest",
+              "errors": "0",
+              "failures": "0",
+              "skipped": "0",
+              "tests": "199",
+              "time": "50.201",
+              "timestamp": "2026-12-07T01:41:39.002511+08:00",
+              "hostname": "kmpl"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "monitor": "PASS",
+      "revision": "bede3a66ea4ecf7d33a9cc648364e42ad9071961",
+      "native_sha256": "ff0ca4ee6234ffa10610afa4d146159c005a937a469e1a9eb076e4d791430bc1",
+      "source_sha256": {
+        "deepmd/pt_expt/infer/deep_eval.py": "192f546603c45f30d516a530d6a58ac18924105d6c0d6f4e8c23a6daa1aeaae8",
+        "deepmd/pt_expt/utils/canonical_graph.py": "7395fc9f0cf3e4034412565a1a90e7e6a3775abc34848a94df0642185c12798b",
+        "deepmd/pt_expt/utils/vesin_graph_builder.py": "56b61b8382eb7dd3019d0a24bea6974725df36c9a2347c8b463a1b1b0f543048"
+      },
+      "worker_sha256": "0991182a4c39567f7ab5a55aac69a840037db63a3521946d38334acdb312f75b",
+      "tag": "gpu-pinned210-v1",
+      "junit": [
+        {
+          "tests.xml": [
+            {
+              "name": "pytest",
+              "errors": "0",
+              "failures": "0",
+              "skipped": "0",
+              "tests": "178",
+              "time": "37.039",
+              "timestamp": "2026-12-07T00:54:21.095433+08:00",
+              "hostname": "kmpl"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "monitor": "CPU",
+      "revision": "015ae384edf38ded7322f3ea998faa2e6bf4316e",
+      "native_sha256": "fa4a4d80b885f4beec84fed8089cdaf1524a0ba3c870c7d5cb13facfd90a1293",
+      "source_sha256": {
+        "deepmd/pt_expt/infer/deep_eval.py": "192f546603c45f30d516a530d6a58ac18924105d6c0d6f4e8c23a6daa1aeaae8",
+        "deepmd/pt_expt/utils/canonical_graph.py": "7395fc9f0cf3e4034412565a1a90e7e6a3775abc34848a94df0642185c12798b",
+        "deepmd/pt_expt/utils/vesin_graph_builder.py": "56b61b8382eb7dd3019d0a24bea6974725df36c9a2347c8b463a1b1b0f543048"
+      },
+      "worker_sha256": "0991182a4c39567f7ab5a55aac69a840037db63a3521946d38334acdb312f75b",
+      "tag": "cpu-final-v1",
+      "junit": [
+        {
+          "tests.xml": [
+            {
+              "name": "pytest",
+              "errors": "0",
+              "failures": "0",
+              "skipped": "59",
+              "tests": "199",
+              "time": "25.033",
+              "timestamp": "2026-12-07T00:20:30.001451+08:00",
+              "hostname": "kmpl"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "monitor": "CPU",
+      "revision": "015ae384edf38ded7322f3ea998faa2e6bf4316e",
+      "native_sha256": "fa4a4d80b885f4beec84fed8089cdaf1524a0ba3c870c7d5cb13facfd90a1293",
+      "source_sha256": {
+        "deepmd/pt_expt/infer/deep_eval.py": "192f546603c45f30d516a530d6a58ac18924105d6c0d6f4e8c23a6daa1aeaae8",
+        "deepmd/pt_expt/utils/canonical_graph.py": "7395fc9f0cf3e4034412565a1a90e7e6a3775abc34848a94df0642185c12798b",
+        "deepmd/pt_expt/utils/vesin_graph_builder.py": "56b61b8382eb7dd3019d0a24bea6974725df36c9a2347c8b463a1b1b0f543048"
+      },
+      "worker_sha256": "0991182a4c39567f7ab5a55aac69a840037db63a3521946d38334acdb312f75b",
+      "tag": "cpu-interop-final-v1",
+      "junit": [
+        {
+          "tests.xml": [
+            {
+              "name": "pytest",
+              "errors": "0",
+              "failures": "0",
+              "skipped": "4",
+              "tests": "148",
+              "time": "481.507",
+              "timestamp": "2026-12-07T00:17:14.799904+08:00",
+              "hostname": "kmpl"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "exit_code": 1,
+      "monitor": "PASS",
+      "revision": "b167771c8f7898502b39e7ba5d359093d8083a6f",
+      "native_sha256": "fa4a4d80b885f4beec84fed8089cdaf1524a0ba3c870c7d5cb13facfd90a1293",
+      "source_sha256": {
+        "deepmd/pt_expt/infer/deep_eval.py": "a482a691babba7d746ccbff6f6acde5e49d4b5772bd4c1c540a932ebbe6a969e",
+        "deepmd/pt_expt/utils/canonical_graph.py": "7395fc9f0cf3e4034412565a1a90e7e6a3775abc34848a94df0642185c12798b",
+        "deepmd/pt_expt/utils/vesin_graph_builder.py": "56b61b8382eb7dd3019d0a24bea6974725df36c9a2347c8b463a1b1b0f543048"
+      },
+      "worker_sha256": "0991182a4c39567f7ab5a55aac69a840037db63a3521946d38334acdb312f75b",
+      "tag": "negative-final-v1",
+      "junit": [
+        {
+          "tests.xml": [
+            {
+              "name": "pytest",
+              "errors": "0",
+              "failures": "4",
+              "skipped": "0",
+              "tests": "24",
+              "time": "72.903",
+              "timestamp": "2026-12-07T00:19:04.746922+08:00",
+              "hostname": "kmpl"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "monitor": "PASS",
+      "revision": "5840254757afa6627599b76c3214e1e3ec5d4f37",
+      "native_sha256": "fa4a4d80b885f4beec84fed8089cdaf1524a0ba3c870c7d5cb13facfd90a1293",
+      "source_sha256": {
+        "deepmd/pt_expt/infer/deep_eval.py": "905127ae6bbd8672b7ffa0c0696f201255524190dd8eb1c803746279ce000d82",
+        "deepmd/pt_expt/utils/canonical_graph.py": "eef6e44d897070284b928f49ce215e8358283bfded0037ca4d3487d5f7ff75d1",
+        "deepmd/pt_expt/utils/vesin_graph_builder.py": "ac7d632d6e58cca95099a79f49582e0859449be0667acd2ffcd8251ea27ac3a2"
+      },
+      "worker_sha256": "421f3f5cf7acf7c0bed30a77b8376c33d35d1885d46cedcf42e1c481ec772b0b",
+      "tag": "portable-master-v1",
+      "junit": []
+    },
+    {
+      "exit_code": 0,
+      "monitor": "PASS",
+      "revision": "bede3a66ea4ecf7d33a9cc648364e42ad9071961",
+      "native_sha256": "fa4a4d80b885f4beec84fed8089cdaf1524a0ba3c870c7d5cb13facfd90a1293",
+      "source_sha256": {
+        "deepmd/pt_expt/infer/deep_eval.py": "192f546603c45f30d516a530d6a58ac18924105d6c0d6f4e8c23a6daa1aeaae8",
+        "deepmd/pt_expt/utils/canonical_graph.py": "7395fc9f0cf3e4034412565a1a90e7e6a3775abc34848a94df0642185c12798b",
+        "deepmd/pt_expt/utils/vesin_graph_builder.py": "56b61b8382eb7dd3019d0a24bea6974725df36c9a2347c8b463a1b1b0f543048"
+      },
+      "worker_sha256": "421f3f5cf7acf7c0bed30a77b8376c33d35d1885d46cedcf42e1c481ec772b0b",
+      "tag": "portable-candidate-v1",
+      "junit": []
+    }
+  ],
+  "replay": [
+    {
+      "grade": "mini-duo",
+      "evaluations": 243,
+      "bitwise_equal": 243
+    },
+    {
+      "grade": "neo-duo",
+      "evaluations": 243,
+      "bitwise_equal": 243
+    },
+    {
+      "grade": "air-duo",
+      "evaluations": 243,
+      "bitwise_equal": 243
+    },
+    {
+      "grade": "plus-duo",
+      "evaluations": 243,
+      "bitwise_equal": 243
+    }
+  ],
+  "controls_numeric_pairs_pass": 18,
+  "controls_allocated_reserved_peaks_identical": true
+}
