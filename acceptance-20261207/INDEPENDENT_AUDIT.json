@@ -1,0 +1,340 @@
+{
+  "final_head": "05a10e951972596b21ee68869085d02354c9f053",
+  "production_sha256": {
+    "deepmd/pt_expt/infer/deep_eval.py": "192f546603c45f30d516a530d6a58ac18924105d6c0d6f4e8c23a6daa1aeaae8",
+    "deepmd/pt_expt/utils/canonical_graph.py": "7395fc9f0cf3e4034412565a1a90e7e6a3775abc34848a94df0642185c12798b",
+    "deepmd/pt_expt/utils/vesin_graph_builder.py": "56b61b8382eb7dd3019d0a24bea6974725df36c9a2347c8b463a1b1b0f543048"
+  },
+  "configurations": 36,
+  "independent_process_triads": 12,
+  "correlated_snapshot_comparisons": 1944,
+  "failures": [],
+  "all_config_pair_times_faster": true,
+  "rows": [
+    {
+      "grade": "mini-duo",
+      "natoms": 64,
+      "elements": 1,
+      "paired_time_reduction_pct": {
+        "master": 4.243881547652906,
+        "previous": 3.3022629888969313
+      }
+    },
+    {
+      "grade": "mini-duo",
+      "natoms": 64,
+      "elements": 2,
+      "paired_time_reduction_pct": {
+        "master": 3.8245642245494316,
+        "previous": 3.3271207507328038
+      }
+    },
+    {
+      "grade": "mini-duo",
+      "natoms": 64,
+      "elements": 3,
+      "paired_time_reduction_pct": {
+        "master": 4.19322185781188,
+        "previous": 3.7255230180930576
+      }
+    },
+    {
+      "grade": "mini-duo",
+      "natoms": 1000,
+      "elements": 1,
+      "paired_time_reduction_pct": {
+        "master": 4.087023476682705,
+        "previous": 3.7548898840429557
+      }
+    },
+    {
+      "grade": "mini-duo",
+      "natoms": 1000,
+      "elements": 2,
+      "paired_time_reduction_pct": {
+        "master": 4.3765536736496635,
+        "previous": 4.097375379259582
+      }
+    },
+    {
+      "grade": "mini-duo",
+      "natoms": 1000,
+      "elements": 3,
+      "paired_time_reduction_pct": {
+        "master": 4.442931001258255,
+        "previous": 3.5355557667606896
+      }
+    },
+    {
+      "grade": "mini-duo",
+      "natoms": 4096,
+      "elements": 1,
+      "paired_time_reduction_pct": {
+        "master": 3.433026854842347,
+        "previous": 3.2714072473582156
+      }
+    },
+    {
+      "grade": "mini-duo",
+      "natoms": 4096,
+      "elements": 2,
+      "paired_time_reduction_pct": {
+        "master": 3.611696906618478,
+        "previous": 3.3100203750587642
+      }
+    },
+    {
+      "grade": "mini-duo",
+      "natoms": 4096,
+      "elements": 3,
+      "paired_time_reduction_pct": {
+        "master": 3.483607458309701,
+        "previous": 3.299324104252488
+      }
+    },
+    {
+      "grade": "neo-duo",
+      "natoms": 64,
+      "elements": 1,
+      "paired_time_reduction_pct": {
+        "master": 3.7914326461406134,
+        "previous": 4.290576836023796
+      }
+    },
+    {
+      "grade": "neo-duo",
+      "natoms": 64,
+      "elements": 2,
+      "paired_time_reduction_pct": {
+        "master": 4.1142916411586405,
+        "previous": 4.125540495172453
+      }
+    },
+    {
+      "grade": "neo-duo",
+      "natoms": 64,
+      "elements": 3,
+      "paired_time_reduction_pct": {
+        "master": 4.122061967327673,
+        "previous": 4.330384220358585
+      }
+    },
+    {
+      "grade": "neo-duo",
+      "natoms": 1000,
+      "elements": 1,
+      "paired_time_reduction_pct": {
+        "master": 3.4215170126557615,
+        "previous": 3.8536294435842056
+      }
+    },
+    {
+      "grade": "neo-duo",
+      "natoms": 1000,
+      "elements": 2,
+      "paired_time_reduction_pct": {
+        "master": 3.738493470713611,
+        "previous": 3.619826189424069
+      }
+    },
+    {
+      "grade": "neo-duo",
+      "natoms": 1000,
+      "elements": 3,
+      "paired_time_reduction_pct": {
+        "master": 3.743885625615162,
+        "previous": 3.9879278437300214
+      }
+    },
+    {
+      "grade": "neo-duo",
+      "natoms": 4096,
+      "elements": 1,
+      "paired_time_reduction_pct": {
+        "master": 2.6316513206701253,
+        "previous": 2.6641636200139818
+      }
+    },
+    {
+      "grade": "neo-duo",
+      "natoms": 4096,
+      "elements": 2,
+      "paired_time_reduction_pct": {
+        "master": 2.398270627610577,
+        "previous": 2.543303033930011
+      }
+    },
+    {
+      "grade": "neo-duo",
+      "natoms": 4096,
+      "elements": 3,
+      "paired_time_reduction_pct": {
+        "master": 2.3789303082013213,
+        "previous": 2.5013611658221246
+      }
+    },
+    {
+      "grade": "air-duo",
+      "natoms": 64,
+      "elements": 1,
+      "paired_time_reduction_pct": {
+        "master": 2.622887195653212,
+        "previous": 3.104223301841269
+      }
+    },
+    {
+      "grade": "air-duo",
+      "natoms": 64,
+      "elements": 2,
+      "paired_time_reduction_pct": {
+        "master": 3.2309808965129583,
+        "previous": 3.6763719439628306
+      }
+    },
+    {
+      "grade": "air-duo",
+      "natoms": 64,
+      "elements": 3,
+      "paired_time_reduction_pct": {
+        "master": 2.953775782400647,
+        "previous": 3.4187411366603637
+      }
+    },
+    {
+      "grade": "air-duo",
+      "natoms": 1000,
+      "elements": 1,
+      "paired_time_reduction_pct": {
+        "master": 2.316035946957218,
+        "previous": 3.1117872857896356
+      }
+    },
+    {
+      "grade": "air-duo",
+      "natoms": 1000,
+      "elements": 2,
+      "paired_time_reduction_pct": {
+        "master": 2.617260469709204,
+        "previous": 2.8949194511473153
+      }
+    },
+    {
+      "grade": "air-duo",
+      "natoms": 1000,
+      "elements": 3,
+      "paired_time_reduction_pct": {
+        "master": 2.686796663337343,
+        "previous": 2.9909155197911153
+      }
+    },
+    {
+      "grade": "air-duo",
+      "natoms": 4096,
+      "elements": 1,
+      "paired_time_reduction_pct": {
+        "master": 1.9055782120709575,
+        "previous": 2.0698300583794405
+      }
+    },
+    {
+      "grade": "air-duo",
+      "natoms": 4096,
+      "elements": 2,
+      "paired_time_reduction_pct": {
+        "master": 1.8346923497646883,
+        "previous": 1.9842568527601911
+      }
+    },
+    {
+      "grade": "air-duo",
+      "natoms": 4096,
+      "elements": 3,
+      "paired_time_reduction_pct": {
+        "master": 1.7691604976022623,
+        "previous": 2.0510699967075774
+      }
+    },
+    {
+      "grade": "plus-duo",
+      "natoms": 64,
+      "elements": 1,
+      "paired_time_reduction_pct": {
+        "master": 3.337890236364016,
+        "previous": 3.72545336769442
+      }
+    },
+    {
+      "grade": "plus-duo",
+      "natoms": 64,
+      "elements": 2,
+      "paired_time_reduction_pct": {
+        "master": 3.145627088261771,
+        "previous": 3.9054250223405584
+      }
+    },
+    {
+      "grade": "plus-duo",
+      "natoms": 64,
+      "elements": 3,
+      "paired_time_reduction_pct": {
+        "master": 3.115038399730019,
+        "previous": 3.31408579687269
+      }
+    },
+    {
+      "grade": "plus-duo",
+      "natoms": 1000,
+      "elements": 1,
+      "paired_time_reduction_pct": {
+        "master": 2.435791804877696,
+        "previous": 2.237694356961184
+      }
+    },
+    {
+      "grade": "plus-duo",
+      "natoms": 1000,
+      "elements": 2,
+      "paired_time_reduction_pct": {
+        "master": 2.325966835239701,
+        "previous": 2.528548324008306
+      }
+    },
+    {
+      "grade": "plus-duo",
+      "natoms": 1000,
+      "elements": 3,
+      "paired_time_reduction_pct": {
+        "master": 2.666250815439264,
+        "previous": 2.4513410807624703
+      }
+    },
+    {
+      "grade": "plus-duo",
+      "natoms": 4096,
+      "elements": 1,
+      "paired_time_reduction_pct": {
+        "master": 1.374379735900888,
+        "previous": 1.397829847350307
+      }
+    },
+    {
+      "grade": "plus-duo",
+      "natoms": 4096,
+      "elements": 2,
+      "paired_time_reduction_pct": {
+        "master": 1.3783045914501302,
+        "previous": 1.2323954025608375
+      }
+    },
+    {
+      "grade": "plus-duo",
+      "natoms": 4096,
+      "elements": 3,
+      "paired_time_reduction_pct": {
+        "master": 1.29021694790602,
+        "previous": 1.266619328914953
+      }
+    }
+  ],
+  "scope": "Re-audit of existing recorded runs; no new independent timing samples."
+}

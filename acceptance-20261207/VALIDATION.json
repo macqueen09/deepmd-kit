@@ -1,0 +1,150 @@
+{
+  "tests": [
+    {
+      "exit_code": 0,
+      "monitor": "PASS",
+      "revision": "bede3a66ea4ecf7d33a9cc648364e42ad9071961",
+      "worktree_status": " M source/tests/pt_expt/infer/test_request_source_csr_native_spin_cuda.py\n",
+      "native_sha256": "fa4a4d80b885f4beec84fed8089cdaf1524a0ba3c870c7d5cb13facfd90a1293",
+      "source_sha256": {
+        "deepmd/pt_expt/infer/deep_eval.py": "192f546603c45f30d516a530d6a58ac18924105d6c0d6f4e8c23a6daa1aeaae8",
+        "deepmd/pt_expt/utils/canonical_graph.py": "7395fc9f0cf3e4034412565a1a90e7e6a3775abc34848a94df0642185c12798b",
+        "deepmd/pt_expt/utils/vesin_graph_builder.py": "56b61b8382eb7dd3019d0a24bea6974725df36c9a2347c8b463a1b1b0f543048"
+      },
+      "worker_sha256": "0991182a4c39567f7ab5a55aac69a840037db63a3521946d38334acdb312f75b",
+      "tag": "gpu-multiframe-review-v1",
+      "junit": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "48",
+          "time": "41.073",
+          "timestamp": "2026-12-07T01:57:51.714896+08:00",
+          "hostname": "kmpl"
+        }
+      ],
+      "failed_cases": []
+    },
+    {
+      "exit_code": 0,
+      "monitor": "PASS",
+      "revision": "05a10e951972596b21ee68869085d02354c9f053",
+      "worktree_status": "",
+      "native_sha256": "fa4a4d80b885f4beec84fed8089cdaf1524a0ba3c870c7d5cb13facfd90a1293",
+      "source_sha256": {
+        "deepmd/pt_expt/infer/deep_eval.py": "192f546603c45f30d516a530d6a58ac18924105d6c0d6f4e8c23a6daa1aeaae8",
+        "deepmd/pt_expt/utils/canonical_graph.py": "7395fc9f0cf3e4034412565a1a90e7e6a3775abc34848a94df0642185c12798b",
+        "deepmd/pt_expt/utils/vesin_graph_builder.py": "56b61b8382eb7dd3019d0a24bea6974725df36c9a2347c8b463a1b1b0f543048"
+      },
+      "worker_sha256": "0991182a4c39567f7ab5a55aac69a840037db63a3521946d38334acdb312f75b",
+      "tag": "gpu-acceptance211-v1",
+      "junit": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "223",
+          "time": "56.350",
+          "timestamp": "2026-12-07T01:59:09.597892+08:00",
+          "hostname": "kmpl"
+        }
+      ],
+      "failed_cases": []
+    },
+    {
+      "exit_code": 0,
+      "monitor": "PASS",
+      "revision": "05a10e951972596b21ee68869085d02354c9f053",
+      "worktree_status": "",
+      "native_sha256": "ff0ca4ee6234ffa10610afa4d146159c005a937a469e1a9eb076e4d791430bc1",
+      "source_sha256": {
+        "deepmd/pt_expt/infer/deep_eval.py": "192f546603c45f30d516a530d6a58ac18924105d6c0d6f4e8c23a6daa1aeaae8",
+        "deepmd/pt_expt/utils/canonical_graph.py": "7395fc9f0cf3e4034412565a1a90e7e6a3775abc34848a94df0642185c12798b",
+        "deepmd/pt_expt/utils/vesin_graph_builder.py": "56b61b8382eb7dd3019d0a24bea6974725df36c9a2347c8b463a1b1b0f543048"
+      },
+      "worker_sha256": "0991182a4c39567f7ab5a55aac69a840037db63a3521946d38334acdb312f75b",
+      "tag": "gpu-acceptance210-v1",
+      "junit": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "202",
+          "time": "43.143",
+          "timestamp": "2026-12-07T02:00:21.343946+08:00",
+          "hostname": "kmpl"
+        }
+      ],
+      "failed_cases": []
+    },
+    {
+      "exit_code": 0,
+      "monitor": "CPU",
+      "revision": "05a10e951972596b21ee68869085d02354c9f053",
+      "worktree_status": "",
+      "native_sha256": "fa4a4d80b885f4beec84fed8089cdaf1524a0ba3c870c7d5cb13facfd90a1293",
+      "source_sha256": {
+        "deepmd/pt_expt/infer/deep_eval.py": "192f546603c45f30d516a530d6a58ac18924105d6c0d6f4e8c23a6daa1aeaae8",
+        "deepmd/pt_expt/utils/canonical_graph.py": "7395fc9f0cf3e4034412565a1a90e7e6a3775abc34848a94df0642185c12798b",
+        "deepmd/pt_expt/utils/vesin_graph_builder.py": "56b61b8382eb7dd3019d0a24bea6974725df36c9a2347c8b463a1b1b0f543048"
+      },
+      "worker_sha256": "0991182a4c39567f7ab5a55aac69a840037db63a3521946d38334acdb312f75b",
+      "tag": "cpu-acceptance-v1",
+      "junit": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "83",
+          "tests": "223",
+          "time": "11.859",
+          "timestamp": "2026-12-07T02:01:11.072304+08:00",
+          "hostname": "kmpl"
+        }
+      ],
+      "failed_cases": []
+    },
+    {
+      "exit_code": 1,
+      "monitor": "PASS",
+      "revision": "b167771c8f7898502b39e7ba5d359093d8083a6f",
+      "worktree_status": "",
+      "native_sha256": "fa4a4d80b885f4beec84fed8089cdaf1524a0ba3c870c7d5cb13facfd90a1293",
+      "source_sha256": {
+        "deepmd/pt_expt/infer/deep_eval.py": "a482a691babba7d746ccbff6f6acde5e49d4b5772bd4c1c540a932ebbe6a969e",
+        "deepmd/pt_expt/utils/canonical_graph.py": "7395fc9f0cf3e4034412565a1a90e7e6a3775abc34848a94df0642185c12798b",
+        "deepmd/pt_expt/utils/vesin_graph_builder.py": "56b61b8382eb7dd3019d0a24bea6974725df36c9a2347c8b463a1b1b0f543048"
+      },
+      "worker_sha256": "0991182a4c39567f7ab5a55aac69a840037db63a3521946d38334acdb312f75b",
+      "tag": "negative-multiframe-review-v1",
+      "junit": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "8",
+          "skipped": "0",
+          "tests": "48",
+          "time": "41.193",
+          "timestamp": "2026-12-07T02:01:59.500242+08:00",
+          "hostname": "kmpl"
+        }
+      ],
+      "failed_cases": [
+        "test_native_spin_request_sequence[duo-1-False-False]",
+        "test_native_spin_request_sequence[duo-1-True-False]",
+        "test_native_spin_request_sequence[duo-2-False-False]",
+        "test_native_spin_request_sequence[duo-2-True-False]",
+        "test_native_spin_request_sequence[duo-spin-1-False-False]",
+        "test_native_spin_request_sequence[duo-spin-1-True-False]",
+        "test_native_spin_request_sequence[duo-spin-2-False-False]",
+        "test_native_spin_request_sequence[duo-spin-2-True-False]"
+      ]
+    }
+  ],
+  "negative_control_expected_failures": 8,
+  "source": "Local focused suites; not upstream CUDA CI"
+}
