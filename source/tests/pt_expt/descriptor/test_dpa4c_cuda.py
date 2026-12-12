@@ -3936,9 +3936,9 @@ def _fitting_kernels(call: Callable[[], Any]) -> list[str]:
     return sorted(kinds)
 
 
-#: Run sizes of the route cases, in multiprocessors of the device: a run of
-#: fewer 32-node panels than multiprocessors and one of more.
-_ROUTE_RUNS = {"latency": 0.5, "throughput": 3.5}
+#: Number of 32-node panels per multiprocessor. Exactly one panel per
+#: multiprocessor is the largest run that compares the latency shapes.
+_ROUTE_RUNS = {"latency": 0.5, "full wave": 1.0, "throughput": 3.5}
 
 
 @_GPU
