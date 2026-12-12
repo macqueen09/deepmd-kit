@@ -1647,8 +1647,11 @@ class FittingRuns {
     // ``begin * saved_width``, a 16-byte boundary, since every hidden width is
     // a multiple of four (check_weights of graph_fitting.cu).
     kept_ = deferred && per_layer_nodes > 0;
-    saved_ = torch::empty(
-        {(kept_ ? node_count : run) * fitting.plan.saved_width()}, f32);
+    const long size = kept_
+                          ? node_count * fitting.plan.saved_width()
+                          : fitting_saved_floats(fitting.plan, node_count, run,
+                                                 full_route_, tail_route_);
+    saved_ = torch::empty({size}, f32);
   }
 
   // The outputs ``output`` of the ``count`` nodes of the run from node
@@ -1722,8 +1725,8 @@ class FittingRuns {
   }
 
   float* saved(long begin) const {
-    return saved_.data_ptr<float>() +
-           (kept_ ? begin * fitting_.plan.saved_width() : 0);
+    float* data = saved_.data_ptr<float>();
+    return kept_ ? data + begin * fitting_.plan.saved_width() : data;
   }
 
   const FittingNetwork& fitting_;

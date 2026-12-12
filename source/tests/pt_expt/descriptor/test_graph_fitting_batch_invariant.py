@@ -163,6 +163,70 @@ class TestGraphFittingBatchInvariant(unittest.TestCase):
         )
         return energy, gradient
 
+    def test_single_cta_workspace(self):
+        """A throughput run saves only the layers below the head."""
+        sms = torch.cuda.get_device_properties(self.device).multi_processor_count
+        # More than one 32-row panel per SM selects the single-CTA
+        # throughput shape when the device serves this width.
+        rep = (32 * sms) // self.x.shape[0] + 1
+        x = self.x.repeat(rep, 1)
+        types = self.types.repeat(rep)
+        if not self._uses_fused_route(len(x)):
+            self._skip_without_fused_route()
+        seed = torch.ones((len(x), 1), device=self.device, dtype=torch.float64)
+
+        def requested():
+            return torch.cuda.memory_stats(self.device).get(
+                "requested_bytes.all.allocated", 0
+            )
+
+        if not requested():
+            self.skipTest("the CUDA allocator does not report requested bytes")
+        for layers in (1, len(self.weights)):
+            with self.subTest(layers=layers):
+                weights = self.weights[:layers]
+                biases = self.biases[:layers]
+                resnets = [1] * layers
+                expected, saved = torch.ops.deepmd.graph_fitting(
+                    x,
+                    types,
+                    weights,
+                    biases,
+                    resnets,
+                    self.head,
+                    self.head_bias,
+                    self.atomic_bias,
+                    1,
+                )
+                gradient = torch.ops.deepmd.graph_fitting_backward(
+                    seed, saved, weights, biases, resnets, self.head, 1
+                )
+                actual = x.clone()
+                before = requested()
+                energy = torch.ops.deepmd.graph_fitting_energy_gradient(
+                    actual,
+                    types,
+                    weights,
+                    biases,
+                    resnets,
+                    self.head,
+                    self.head_bias,
+                    self.atomic_bias,
+                    1,
+                    seed,
+                    0,
+                )
+                allocated = requested() - before
+                # These weights need no padding in the transpose. Count the
+                # result, transposed weights and pre-activations, excluding
+                # allocator rounding and any cached blocks.
+                sheets = len(x) * self.head.nbytes * (layers - 1)
+                self.assertLessEqual(
+                    allocated, energy.nbytes + sum(w.nbytes for w in weights) + sheets
+                )
+                torch.testing.assert_close(energy, expected, atol=0, rtol=0)
+                torch.testing.assert_close(actual, gradient, atol=0, rtol=0)
+
     def _check_batch_rows_and_backward(self, evaluate, repetitions_list):
         for activation in (0, 1):
             single = self.evaluate(self.x, self.types, activation)
