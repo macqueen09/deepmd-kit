@@ -662,9 +662,8 @@ struct FusedNetwork {
   const float* b_head;            //!< (1,) head bias or nullptr.
   const double* bias_atom_e;      //!< (ntypes,) per-type energy bias.
   const double* d_e;              //!< (nodes,) energy cotangent.
-  float* saved;                   //!< n_layer sheets of (nodes, width): the
-                                  //!< pre-activations of every layer but the
-                                  //!< last, then the exchange sheet.
+  float* saved;                   //!< Pre-activations before the last layer,
+                                  //!< then an exchange sheet for clusters.
   double* e;                      //!< (nodes,) atomic energy.
   float* d_x;                     //!< (nodes, din) input cotangent, which
                                   //!< may take the place of ``x``.
@@ -974,8 +973,8 @@ class PanelExchange {
   /// The quads of one slice that a lane carries from the sheet.
   using Quads = float4[kQuads];
 
-  __device__ PanelExchange(float* sheet, long row0, int rows, int rank)
-      : sheet_(sheet + row0 * S::width), rows_(rows), rank_(rank) {
+  __device__ PanelExchange(float* sheet, int rows, int rank)
+      : sheet_(sheet), rows_(rows), rank_(rank) {
     release();
   }
 
@@ -1154,7 +1153,10 @@ __global__ void __launch_bounds__(S::threads, S::min_blocks)
   const int rows = (int)min((long)S::rows, p.nodes - row0);
   const int last = p.n_layer - 1;
   const long sheet = p.nodes * S::width;
-  const PanelExchange<S> exchange(p.saved + last * sheet, row0, rows, rank);
+  // A one-layer, single-CTA run has no saved storage at all.
+  float* panel =
+      S::cluster > 1 ? p.saved + last * sheet + row0 * S::width : nullptr;
+  const PanelExchange<S> exchange(panel, rows, rank);
   Accumulators<S> acc;
 
   // Energy cotangent of accumulator row ``i``; rows past the run carry none.
@@ -2139,6 +2141,22 @@ bool dispatch_fused_shape(long width, long run_nodes, Fn&& launch) {
   });
 }
 
+// Workspace sizing and launch must agree on the shape, including when a
+// freeze-time table overrides the rules for just the tail of a tiled run.
+template <typename Fn>
+bool visit_fused_route(long width, long run_nodes, int64_t route, Fn&& visit) {
+  if (route == kFittingRules) {
+    return dispatch_fused_shape(width, run_nodes, visit);
+  }
+  return visit_fused_shapes(width, [&](auto shape) {
+    if (decltype(shape)::key != route) {
+      return false;
+    }
+    visit(shape);
+    return true;
+  });
+}
+
 /// Whether the device runs shape S on a run of ``run_nodes`` nodes: an image
 /// of compute_70 or later whose shared memory the device admits and, for a
 /// cluster shape, a cluster per panel resident at once. A single-CTA shape
@@ -2407,6 +2425,31 @@ int64_t fitting_route(const FittingLayerPlan& plan,
                                                    : kFittingPerLayer;
 }
 
+long fitting_saved_floats(const FittingLayerPlan& plan,
+                          long nodes,
+                          long run,
+                          int64_t full_route,
+                          int64_t tail_route) {
+  const auto size = [&](long count, int64_t route) {
+    // Per-layer kernels keep every pre-activation. A fused kernel uses the
+    // last sheet only for communication between CTAs.
+    long width = plan.saved_width();
+    if (route != kFittingPerLayer) {
+      visit_fused_route(plan.width_max, count, route, [&](auto shape) {
+        if constexpr (decltype(shape)::cluster == 1) {
+          width = plan.offset[plan.n_layer - 1];
+        }
+      });
+    }
+    return count * width;
+  };
+  // A shorter tail can need more space when the full run uses a single
+  // CTA per panel and the tail uses a cluster or the per-layer kernels.
+  const long tail = nodes % run;
+  return std::max(nodes >= run ? size(run, full_route) : 0L,
+                  tail ? size(tail, tail_route) : 0L);
+}
+
 long fitting_fused_transposed_floats(const std::vector<torch::Tensor>& ws) {
   long total = 0;
   for (const auto& w : ws) {
@@ -2496,15 +2539,7 @@ void fitting_energy_gradient_range(cudaStream_t stream,
     });
   };
   const long width = ws[0].size(1);
-  const bool launched = route == kFittingRules
-                            ? dispatch_fused_shape(width, run_nodes, launch)
-                            : visit_fused_shapes(width, [&](auto shape) {
-                                if (decltype(shape)::key != route) {
-                                  return false;
-                                }
-                                launch(shape);
-                                return true;
-                              });
+  const bool launched = visit_fused_route(width, run_nodes, route, launch);
   TORCH_CHECK(launched, "graph_fitting fused network: no fused shape serves ",
               run_nodes, " nodes of hidden width ", width, " on route ", route,
               "; fitting_fused_serves and fitting_route select the routes");
@@ -2660,9 +2695,9 @@ torch::Tensor graph_fitting_energy_gradient(torch::Tensor x,
       "per node on the device of x");
 
   const long run = tile > 0 ? std::min<long>(tile, n_node) : n_node;
-  auto saved = torch::empty({run * plan.saved_width()}, f32);
   auto stream = at::cuda::getCurrentCUDAStream();
   if (fitting_fused_serves(plan, ws, run)) {
+    auto saved = torch::empty({fitting_saved_floats(plan, n_node, run)}, f32);
     auto transposed = torch::empty({fitting_fused_transposed_floats(ws)}, f32);
     fitting_fused_transpose(stream, plan, ws, transposed.data_ptr<float>());
     for (long begin = 0; begin < n_node; begin += run) {
@@ -2677,6 +2712,7 @@ torch::Tensor graph_fitting_energy_gradient(torch::Tensor x,
     }
     return e;
   }
+  auto saved = torch::empty({run * plan.saved_width()}, f32);
   // The backward reads only the saved pre-activations, never the activations,
   // so the forward ping-pong and the two cotangent buffers never hold live
   // data at the same time and share one allocation.

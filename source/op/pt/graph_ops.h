@@ -205,6 +205,15 @@ int64_t fitting_route(const FittingLayerPlan& plan,
                       long run_nodes,
                       const std::vector<int64_t>& table);
 
+// Floats of saved workspace shared by the runs of a fitting network on
+// ``nodes`` nodes, in runs of ``run`` nodes and a possible shorter tail.
+// The routes are those of fitting_route, or the fused dispatch rules.
+long fitting_saved_floats(const FittingLayerPlan& plan,
+                          long nodes,
+                          long run,
+                          int64_t full_route = kFittingRules,
+                          int64_t tail_route = kFittingRules);
+
 // Floats of the transposed weights the fused fitting kernel streams in its
 // backward, and their layout from the weights: one (width, din rounded up to
 // four) row-major sheet per layer, zero past din. Both serve a network for
@@ -219,10 +228,10 @@ void fitting_fused_transpose(cudaStream_t stream,
 // Energy and input cotangent of one run of nodes in a single launch: the
 // forward, the head and the backward from the energy cotangent ``d_e``. The
 // results are bitwise those of fitting_forward_range followed by
-// fitting_backward_range. ``saved`` holds n_layer sheets of (run_nodes,
-// width): the pre-activations of every layer but the last, then the sheet
-// through which the CTAs of a cluster exchange their column slices; like
-// ``wt``, it is 16-byte aligned. ``wt`` holds the sheets that
+// fitting_backward_range. ``saved`` holds fitting_saved_floats floats for
+// the pre-activations of every layer but the last and, for a cluster, the
+// sheet through which its CTAs exchange their column slices. Like ``wt``,
+// it is 16-byte aligned when nonempty. ``wt`` holds the sheets that
 // fitting_fused_transpose writes for the same weights, and
 // fitting_fused_serves holds for the network and for a run of ``run_nodes``
 // or more, or ``route`` is a fused route that fitting_route returned for a run
