@@ -1979,10 +1979,15 @@ struct FusedShapes<192> {
 };
 template <>
 struct FusedShapes<256> {
+  // Keep the 16-warp shape first among the single-CTA shapes. The route
+  // tuner can also measure eight warps on the same 32-node panel. Each
+  // lane accumulates twice as many columns, with five weight slices in
+  // the ring instead of seven.
   using Latency = ShapeList<FusedShape<256, 8, 2, 4, 4, 1, 1, 4, 32>,
                             FusedShape<256, 4, 4, 4, 2, 2, 1, 4, 32>,
                             FusedShape<256, 2, 4, 4, 2, 4, 1, 4, 16>,
-                            FusedShape<256, 1, 4, 4, 2, 8, 1, 7, 8, 3>>;
+                            FusedShape<256, 1, 4, 4, 2, 8, 1, 7, 8, 3>,
+                            FusedShape<256, 1, 4, 8, 2, 4, 1, 5>>;
   using Throughput = ShapeList<FusedShape<256, 1, 8, 8, 2, 4, 1, 3>>;
 };
 template <>
