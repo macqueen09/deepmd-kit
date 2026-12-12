@@ -4002,14 +4002,31 @@ def test_every_fitting_route_returns_the_bits_of_the_rules(
 
 
 @_GPU
-@pytest.mark.parametrize("width", [96, 192])  # fused hidden width
+def test_width_256_tuner_compares_the_same_shapes_across_a_band() -> None:
+    """The tuner takes the choices at the upper bound for the entire band."""
+    from deepmd.pt_expt.kernels.fitting_routes import (
+        MAX_RUN_NODES,
+    )
+
+    device = torch.cuda.current_device()
+    choices = torch.ops.deepmd.graph_fitting_route_choices
+    low = 1
+    for high in torch.ops.deepmd.graph_fitting_route_bands(
+        device, 256, 128, MAX_RUN_NODES
+    ):
+        assert choices(device, 256, low) == choices(device, 256, high), (low, high)
+        low = high + 1
+
+
+@_GPU
+@pytest.mark.parametrize("width", [96, 192, 256])  # fused hidden width
 def test_a_tiled_call_routes_its_runs_and_its_tail_apart(
     width: int, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """The full runs and the tail of a tiled call take their routes apart.
 
     The operator routes every run of a tiled call by the run's own size, so a
-    table that splits the run sizes at 1,000 nodes sends full runs of 3.5
+    table that splits the run sizes at 1,000 nodes sends full runs of several
     waves of panels and a tail of 100 nodes to the per-layer kernels, the
     rules or a fused shape in each combination, and the per-layer buffers
     serve whichever runs take those kernels. Every combination gives the
@@ -4029,7 +4046,9 @@ def test_a_tiled_call_routes_its_runs_and_its_tail_apart(
 
     device = torch.cuda.current_device()
     multiprocessors = torch.cuda.get_device_properties(device).multi_processor_count
-    tile, tail = int(32 * multiprocessors * _ROUTE_RUNS["throughput"]), 100
+    # At width 256 the third wave compares the 32- and 64-row panels.
+    panels_per_sm = 2.5 if width == 256 else _ROUTE_RUNS["throughput"]
+    tile, tail = int(32 * multiprocessors * panels_per_sm), 100
     descriptor, graph, atype = _route_case(2 * tile + tail)
     fitting = _route_fitting(descriptor, width)
     bias = fitting.bias_atom_e[:, 0]
@@ -4048,7 +4067,7 @@ def test_a_tiled_call_routes_its_runs_and_its_tail_apart(
     tail_shapes = torch.ops.deepmd.graph_fitting_route_choices(device, width, tail)
     full_shapes = torch.ops.deepmd.graph_fitting_route_choices(device, width, tile)
     if tail_shapes and full_shapes:
-        combinations.append((tail_shapes[-1], full_shapes[0]))
+        combinations.extend((tail_shapes[-1], shape) for shape in full_shapes)
     for tail_route, full_route in combinations:
         table = [ROUTE_TABLE_MAGIC, *fingerprint, 2, 1000, tail_route, full_route]
         for size, route in ((tail, tail_route), (tile, full_route)):

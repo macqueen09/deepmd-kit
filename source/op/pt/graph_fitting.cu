@@ -1983,7 +1983,12 @@ struct FusedShapes<256> {
                             FusedShape<256, 4, 4, 4, 2, 2, 1, 4, 32>,
                             FusedShape<256, 2, 4, 4, 2, 4, 1, 4, 16>,
                             FusedShape<256, 1, 4, 4, 2, 8, 1, 7, 8, 3>>;
-  using Throughput = ShapeList<FusedShape<256, 1, 8, 8, 2, 4, 1, 3>>;
+  // The 32-row shape can fill an intermediate wave when the 64-row
+  // shape leaves many multiprocessors idle in the last wave. Its smaller
+  // activation tile makes room for two 16-row weight slices.
+  using WidePanels = FusedShape<256, 1, 8, 8, 2, 4, 1, 3>;
+  using NarrowPanels = FusedShape<256, 1, 4, 8, 2, 4, 1, 2, 16>;
+  using Throughput = ShapeList<WidePanels, NarrowPanels>;
 };
 template <>
 struct FusedShapes<384> {
@@ -2133,6 +2138,10 @@ bool dispatch_fused_shape(long width, long run_nodes, Fn&& launch) {
         return launch_first_fit(panels, launch, WidePanels{});
       }
       return launch_first_fit(panels, launch, NarrowPanels{});
+    } else if constexpr (std::is_same_v<Shapes, FusedShapes<256>>) {
+      // Only the tuner opts into the narrow shape. Keep the per-layer
+      // fallback on devices where the wide shape does not fit.
+      return launch_first_fit(panels, launch, typename Shapes::WidePanels{});
     } else {
       return launch_first_listed(panels, launch, typename Shapes::Throughput{});
     }
@@ -2707,6 +2716,25 @@ namespace {
 // (deepmd/pt_expt/kernels/fitting_routes.py) and of its tests. They answer for
 // CUDA device ``device``.
 
+/// With equal block residency, a 32-row panel can save half a 64-row
+/// wave only on odd waves. Compare it on the third and fifth: beyond
+/// those the saving is at most one eighth of the padded rows and the
+/// measured gains over the wide shape taper off. The wide shape
+/// already supplies all even wave boundaries. Leave dispatch and the
+/// resolution of previously measured tables independent of this filter.
+template <class S>
+bool compare_panel_wave(int64_t nodes, int64_t sms) {
+  if constexpr (std::is_same_v<S, FusedShapes<256>::NarrowPanels>) {
+    const int resident = fused_capacity<S>().resident;
+    if (resident > 0 &&
+        resident == fused_capacity<FusedShapes<256>::WidePanels>().resident) {
+      const int64_t waves = ceil_div(nodes, sms * resident * S::rows);
+      return waves == 3 || waves == 5;
+    }
+  }
+  return true;
+}
+
 /// The fingerprint that a fitting-route table measured on the device carries.
 std::vector<int64_t> graph_fitting_route_fingerprint(int64_t device) {
   const c10::cuda::CUDAGuard device_guard(
@@ -2726,7 +2754,8 @@ std::vector<int64_t> graph_fitting_route_choices(int64_t device,
   std::vector<int64_t> keys;
   visit_compared_shapes(width, ceil_div(run_nodes, 32) <= sms, [&](auto shape) {
     using S = decltype(shape);
-    if (fused_shape_runs<S>(run_nodes)) {
+    if (fused_shape_runs<S>(run_nodes) &&
+        compare_panel_wave<S>(run_nodes, sms)) {
       keys.push_back(S::key);
     }
     return false;
@@ -2808,7 +2837,7 @@ std::vector<int64_t> graph_fitting_route_bands(int64_t device,
     const int64_t wave =
         static_cast<int64_t>(fused_capacity<S>().resident) * sms * S::rows;
     for (int64_t nodes = wave; wave > 0 && nodes < max_nodes; nodes += wave) {
-      if (nodes > latency_nodes) {
+      if (nodes > latency_nodes && compare_panel_wave<S>(nodes, sms)) {
         add(nodes);
       }
     }
