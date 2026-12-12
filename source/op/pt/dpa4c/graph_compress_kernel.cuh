@@ -3709,11 +3709,28 @@ __global__ __launch_bounds__(
       // accumulates without the squared envelope, which multiplies it once.
       const float squared = envelope * envelope;
       float leading = 0.0f;
+      // Issue the reads for two adjacent tiles before evaluating either
+      // spline. Restrict this to the unsplit C64 direct scan so the extra
+      // live coefficients do not reduce occupancy on smaller rows.
+      constexpr bool PairLoads =
+          Channels == 64 && Lmax == 2 && !HasModes && !SpinMode && !Bridged &&
+          Canonical && Kind == Scan::Direct && Split == 1 && FoldTiles % 2 == 0;
+      TableCoefficients coeffs[2];
 #pragma unroll
       for (int tile = 0; tile < FoldTiles; ++tile) {
         const int channel = base_channel + tile * EdgeWidth;
-        const float2 radial =
-            evaluate_table_with_derivative(row, channel, coordinate, clamped);
+        float2 radial;
+        if constexpr (PairLoads) {
+          if (tile % 2 == 0) {
+            coeffs[0] = table_coefficients(row, channel);
+            coeffs[1] = table_coefficients(row, channel + EdgeWidth);
+          }
+          radial = spline_value_with_derivative(coeffs[tile % 2], coordinate,
+                                                clamped);
+        } else {
+          radial =
+              evaluate_table_with_derivative(row, channel, coordinate, clamped);
+        }
         float angular = 0.0f;
         if (channel < P::C1) {
 #pragma unroll
