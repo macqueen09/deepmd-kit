@@ -2601,6 +2601,28 @@ def test_single_type_canonical_matches_the_reference(
 
 
 @_GPU
+@pytest.mark.parametrize("single_type", [True, False])
+def test_unsplit_canonical_spline_pairs(
+    single_type: bool, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Check folded and pairwise spline tiles against the CPU reference."""
+    # Even at 32 resident single-warp blocks per SM, a second warp per
+    # row would no longer fit in one wave.
+    multiprocessors = torch.cuda.get_device_properties("cuda").multi_processor_count
+    node_count = 16 * multiprocessors + 17
+    descriptor = _build_descriptor(64, 2, 0)
+    descriptor._set_compression(build_compression_artifacts(descriptor))
+    _check_canonical_against_reference(
+        descriptor,
+        False,
+        monkeypatch,
+        node_count=node_count,
+        side=5.0 * (node_count / 40) ** (1.0 / 3.0),
+        single_type=single_type,
+    )
+
+
+@_GPU
 @pytest.mark.parametrize(
     ("channels", "lmax", "radial_modes", "folds"),
     [(64, 2, 0, True), (128, 3, 4, True), (64, 2, 8, False)],
